@@ -1,0 +1,70 @@
+<ion-header>
+  <ion-toolbar class="cmn-header" mode="ios">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Inspection Details</ion-title>
+    <ion-buttons slot="end" appLogOut>
+      <div class="logout-icon"><img src="../assets/images/logout.png"></div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!--div class="map-box" id="map_canvas1"></div-->
+  <div class="map-box"  #map id="map"></div>
+  <div class="map-location-details">
+    <div class="icon"><img src="../assets/images/map-location-icon.png"></div>
+    <div class="location">
+      <h2>{{ getValue.name }}</h2>
+      <p>{{ getValue.address }}</p>
+    </div>
+  </div>
+
+  <div class="location-inspection">
+    <ion-row>
+      <ion-col size="6" *ngFor='let ins of insTypeList; index as insTypeIndx'
+        (click)='insPage(ins.type_id,ins.type_name)'>
+        <div class="option">
+          <div class="icon"><img [src]='incons[insTypeIndx]'></div>
+          <div class="title">{{ins.type_name}}</div>
+        </div>
+      </ion-col>
+
+      <!--ion-col size="6">
+           <div class="option">
+             <div class="icon" (click)="initialInspection(true)"><img src="../assets/images/initial.png"></div>
+             <div class="title">Initial Inspection</div>
+           </div>
+         </ion-col>
+
+         <ion-col size="6">
+           <div class="option">
+             <div class="icon"><img src="../assets/images/final.png"></div>
+             <div class="title">Final Inspection</div>
+           </div>
+         </ion-col>
+
+         <ion-col size="6">
+           <div class="option">
+             <div class="icon"><img src="../assets/images/scan_doc.png"></div>
+             <div class="title">Scanned Documents</div>
+           </div>
+         </ion-col-->
+
+
+    </ion-row>
+  </div>
+
+</ion-content>
+<ion-footer>
+  <ion-toolbar text-center>
+    <div class="viewgallery-button">
+      <ion-button (click)="openGallary()" expand="block">
+        <ion-icon slot="start" name="images"></ion-icon>
+        View Gallery
+      </ion-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>

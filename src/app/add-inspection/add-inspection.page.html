@@ -1,0 +1,95 @@
+<ion-header >
+  <ion-toolbar class="cmn-header" mode="ios" >
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Add Inspection</ion-title>
+    <ion-buttons slot="end" appLogOut>
+       <div class="logout-icon"><img src="../assets/images/logout.png"></div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content style="overflow-x:hidden">
+    <ion-grid style="height: 100%; background-color:#ececec">
+        <ion-row justify-content-center align-items-center style="height:100%">
+        
+           
+                  <ion-col size="10">
+                  
+                    <form [formGroup]="validationsForm"  (ngSubmit)="onSubmit(validationsForm.value)" >
+                    
+                    
+                    <!--: building name :-->
+                    <div class="txtinput-holder">
+                       <ion-icon name="home"></ion-icon>
+                       <ion-input type="type" placeholder="building name"  formControlName = "buildingName"></ion-input>
+                    </div>
+                    <div class="validation-errors">
+                      <ng-container *ngFor="let validation of validationMessages.buildingName">
+                        <div class="error-message"   *ngIf="validationsForm.get('buildingName').hasError(validation.type) && (validationsForm.get('buildingName').dirty || validationsForm.get('buildingName').touched)">
+                          <ion-icon name="information-circle-outline" color="f9791b"></ion-icon> {{ validation.message }}
+                        </div>
+                      </ng-container>
+                    </div>
+                    
+                    <!--: building address :-->
+                    <div class="txtinput-holder">
+                       
+                       <ion-textarea rows="6" cols="10" placeholder="building address..." formControlName = "buildingAddress"></ion-textarea>
+                    </div>
+                    <div class="validation-errors">
+                      <ng-container *ngFor="let validation of validationMessages.buildingAddress">
+                        <div class="error-message"   *ngIf="validationsForm.get('buildingAddress').hasError(validation.type) && (validationsForm.get('buildingAddress').dirty || validationsForm.get('buildingAddress').touched)">
+                          <ion-icon name="information-circle-outline" color="f9791b"></ion-icon> {{ validation.message }}
+                        </div>
+                      </ng-container>
+                    </div>
+                    
+                    <!--: assigned For :-->
+                    <div class="txtinput-holder">
+                       <ion-icon name="person"></ion-icon>
+                       <ion-input type="type" placeholder="assigned for"  formControlName = "assignedFor"></ion-input>
+                    </div>
+                    <div class="validation-errors">
+                      <ng-container *ngFor="let validation of validationMessages.assignedFor">
+                        <div class="error-message"   *ngIf="validationsForm.get('assignedFor').hasError(validation.type) && (validationsForm.get('assignedFor').dirty || validationsForm.get('assignedFor').touched)">
+                          <ion-icon name="information-circle-outline" color="f9791b"></ion-icon> {{ validation.message }}
+                        </div>
+                      </ng-container>
+                    </div>
+                    <!--: select date :-->
+                    <div class="txtinput-holder">
+                       <ion-icon name="calendar"></ion-icon>
+                       <ion-datetime display-format="YYYY-MM-DD" picker-format="YYYY-MM-DD" max="3000-12-31" placeholder="select date"  formControlName = "selectDate"></ion-datetime>
+                    </div>
+                    <div class="validation-errors">
+                      <ng-container *ngFor="let validation of validationMessages.selectDate">
+                        <div class="error-message"   *ngIf="validationsForm.get('selectDate').hasError(validation.type) && (validationsForm.get('selectDate').dirty || validationsForm.get('selectDate').touched)">
+                          <ion-icon name="information-circle-outline" color="f9791b"></ion-icon> {{ validation.message }}
+                        </div>
+                      </ng-container>
+                    </div>
+                    <!--: select time :-->
+                    <div class="txtinput-holder">
+                       <ion-icon name="time"></ion-icon>
+                       <ion-datetime display-format="HH:mm:ss" picker-format="HH:mm:ss" placeholder="select time"  formControlName = "selectTime"></ion-datetime>
+                    </div>
+                    <div class="validation-errors">
+                      <ng-container *ngFor="let validation of validationMessages.selectTime">
+                        <div class="error-message"   *ngIf="validationsForm.get('selectTime').hasError(validation.type) && (validationsForm.get('selectTime').dirty || validationsForm.get('selectTime').touched)">
+                          <ion-icon name="information-circle-outline" color="f9791b"></ion-icon> {{ validation.message }}
+                        </div>
+                      </ng-container>
+                    </div>
+                    
+                   <div class="submit-btn">
+                     <ion-button color="f9791b" type="submit" expand="full" [disabled]="!validationsForm.valid">Create</ion-button>
+                   </div>
+                    
+                    </form> 
+                  </ion-col>
+                    
+        </ion-row>
+      </ion-grid>
+</ion-content>

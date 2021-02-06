@@ -1,0 +1,44 @@
+<ion-header >
+  <ion-toolbar class="cmn-header" mode="ios" >
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      Inspection List
+    </ion-title>
+    <ion-buttons slot="end" appLogOut>
+       <div class="logout-icon"><img src="../assets/images/logout.png"></div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+    <div class="top-searchbar">
+		<ion-searchbar [(ngModel)]="searchTerm"
+    (ionChange)="setFilteredItems($event)" ></ion-searchbar>
+	</div>
+
+    <div class="inspectionlist-holder">
+
+      <ion-list >
+        <ion-item *ngFor="let item of inspectionlistArr" (click)="inspectDetails(item)">
+           <div class="icon"><img src="../assets/images/location-pin.png"></div>
+           <div class="property-details">
+             <h2>{{item.name}}</h2>
+             <p>{{item.address}}</p>
+           </div>
+           <div class="arrow-btn">  <ion-icon ios="ios-arrow-dropright-circle" md="md-arrow-dropright-circle"></ion-icon></div>
+        </ion-item>
+      </ion-list>
+
+     <ion-infinite-scroll threshold="10px" (ionInfinite)="loadData($event)">
+    <ion-infinite-scroll-content
+      loadingSpinner="bubbles"
+      loadingText="Loading more data...">
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+    </div>
+
+</ion-content>

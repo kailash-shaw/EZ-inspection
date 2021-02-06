@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900');
+
+
+.cmn-header {
+    --background: #525252;
+    height: 44px
+}
+
+.cmn-header ion-title {
+    color: #ebebeb;
+}
+
+ion-menu-button {
+    color: #fff
+}
+
+.logout-icon {
+    width: 18px;
+    margin: 0 7px;
+    padding-top: 3px
+}
+
+
+
+body {
+    background: #ececec
+}
+
+.login-hedaer {
+    background: #e46407;
+    height: 44px
+}
+
+.logo {
+    display: block;
+    width: 100%
+}
+
+.logo img {
+    max-width: 200px;
+    display: block;
+    margin: 0 auto 20px
+}
+
+.txtinput-holder {
+    width: 100%;
+    display: block;
+    margin-bottom: 8px
+}
+
+.txtinput-holder {
+    width: 100%;
+    position: relative;
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    color: #454545;
+    padding: 4px 0 4px 28px;
+    margin: 0 0 14px;
+    background: transparent;
+    border: #f9791b 1px solid;
+    /*border: #8d8d8d 1px solid;*/
+    border-radius: 5px;
+}
+
+.txtinput-holder ion-icon {
+    position: absolute;
+    left: 10px;
+    top: 15px;
+    font-size: 20px
+}
+
+.txtinput-holder ion-icon.txtarea {
+    top: 24px
+}
+
+.txtinput-holder:active,
+.txtinput-holder:focus,
+.txtinput-holder.active {
+    border-color: #000
+}
+
+.txtinput-holder textarea.native-textarea.sc-ion-textarea-md {
+    --padding-top: 0 !important
+}
+
+.submit-btn {
+    background: #f9791b;
+    text-align: center;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 26px;
+    color: #fff;
+    text-transform: uppercase;
+    border-radius: 5px;
+}
+
+.submit-btn ion-button {
+    background: transparent;
+    box-shadow: none !important
+}
+
+.submit-btn:hover {
+    background: #e86d12
+}
+
+.forgot-password {
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    color: #454545;
+    margin-bottom: 15px
+}
+
+.signin-chckbx {
+    display: block;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    color: #454545;
+    text-align: right
+}
+
+.signin-chckbx ion-checkbox {
+    display: inline-block;
+    vertical-align: middle;
+    width: 18px;
+    height: auto;
+    margin-right: 8px
+}
+
+.signin-chckbx ion-label {
+    display: inline-block;
+    vertical-align: middle
+}
+
+.form-holder {
+    background: #f6f6f6;
+    padding: 30px 20px;
+    margin: 30px 0 0;
+    border-radius: 10px
+}
+
+h2 {
+    margin: 0 32px 22px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 30px;
+}
+
+.error-message {
+    margin-bottom: 15px
+}
+
+.error-message .icon-inner {
+    margin-top: 1px
+}

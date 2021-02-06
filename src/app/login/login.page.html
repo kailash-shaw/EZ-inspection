@@ -1,0 +1,64 @@
+<ion-header class="login-hedaer">
+</ion-header>
+
+<ion-content style="overflow-x:hidden">
+    <ion-grid style="height: 100%; background-color:#ececec">
+        <ion-row justify-content-center align-items-center style="height:100%">
+
+
+                  <ion-col size="10">
+
+                    <div class="logo"><img src="../assets/images/login-logo.png"></div>
+                    <ion-label  color="danger" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
+                    <form [formGroup]="validationsForm"  (ngSubmit)="onSubmit(validationsForm.value)" >
+                    <!--: email filed :-->
+                    <div class="txtinput-holder">
+                       <ion-icon name="mail"></ion-icon>
+                       <ion-input type="type" placeholder="Email-Id"  formControlName = "username"></ion-input>
+                    </div>
+                    <div class="validation-errors">
+                      <ng-container *ngFor="let validation of validationMessages.username">
+                        <div class="error-message"   *ngIf="validationsForm.get('username').hasError(validation.type) && (validationsForm.get('username').dirty || validationsForm.get('username').touched)">
+                          <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+                          <ion-label color="danger"> {{ validation.message }}</ion-label>
+                        </div>
+                      </ng-container>
+                    </div>
+                    <!--: password filed :-->
+                    <div class="txtinput-holder">
+                       <ion-icon name="lock"></ion-icon>
+                       <ion-input type="password" placeholder="Password" formControlName = "password"></ion-input>
+                    </div>
+                    <div class="validation-errors" >
+                      <ng-container *ngFor="let validation of validationMessages.password">
+                        <div class="error-message" *ngIf="validationsForm.get('password').hasError(validation.type) && (validationsForm.get('password').dirty || validationsForm.get('password').touched)">
+                          <ion-icon name="information-circle-outline" color="danger" ></ion-icon>
+                          <ion-label color="danger">  {{ validation.message }}</ion-label>
+                        </div>
+                      </ng-container>
+                    </div>
+
+
+                    <ion-row>
+                      <ion-col size="5">
+                        <div class="forgot-password" routerLink="" routerDirection="forward">Forget Password</div>
+                      </ion-col>
+
+                      <ion-col size="7">
+                         <div class="signin-chckbx">
+                             <ion-checkbox color="dark" [checked]="keepLogin" formControlName = "keepLogin"></ion-checkbox>
+                             <ion-label>Keep me logged in</ion-label>
+                         </div>
+                      </ion-col>
+                    </ion-row>
+
+                   <div class="submit-btn">
+                     <ion-button color="f9791b" type="submit" expand="full" [disabled]="!validationsForm.valid">Login</ion-button>
+                   </div>
+
+                    </form>
+                  </ion-col>
+
+        </ion-row>
+      </ion-grid>
+</ion-content>

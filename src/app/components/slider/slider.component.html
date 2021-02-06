@@ -1,0 +1,18 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-button (click)="closeModal()"> <ion-icon slot="icon-only" name="close"></ion-icon> </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [forceOverscroll]="false" color="dark" fullscreen="true">
+  <ion-slides [options]="slideOpts">
+    <ion-slide *ngFor="let item of images; index as imgIndx" side="end">
+      <div class="swiper-zoom-container">
+          <img [src]="item.image_path" height="100vh" />
+      </div>
+    </ion-slide>
+  </ion-slides>
+</ion-content>
+

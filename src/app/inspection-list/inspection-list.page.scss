@@ -1,0 +1,152 @@
+@import url("https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900");
+
+.cmn-header {
+	--background: #525252;
+	height: 44px;
+}
+
+.cmn-header ion-title {
+	color: #ebebeb;
+}
+
+ion-menu-button {
+	color: #fff;
+}
+
+ion-content {
+	position: relative;
+}
+
+.logout-icon {
+	width: 18px;
+	margin: 0 7px;
+	padding-top: 3px;
+}
+
+.top-searchbar {
+	width: 100%;
+	display: block;
+	background: #ededed;
+	padding: 0;
+	position: fixed;
+	left: 0;
+	top: 40px;
+	z-index: 999;
+}
+
+.sc-ion-searchbar-ios-h {
+	padding: 0;
+	--background: #ededed;
+	height: 45px;
+	font-size: 20px;
+	margin: 0;
+	border: #e2e2e2 1px solid;
+}
+
+.searchbar-input.sc-ion-searchbar-ios {
+	font-size: 20px;
+}
+
+.searchbar-search-icon.sc-ion-searchbar-ios {
+	left: 12px !important;
+}
+
+.inspectionlist-holder {
+	padding: 44px 0 0;
+}
+
+.inspectionlist-holder ion-item {
+	position: relative;
+	width: 100%;
+	padding: 10px 14px 0 0;
+	--margin-right: -15px !important;
+}
+
+.inspectionlist-holder .item-inner {
+	--border-style: none !important;
+	--margin-right: -11px !important;
+}
+
+.inspectionlist-holder .icon {
+	float: left;
+	margin-right: 14px;
+	margin-top: -8px;
+}
+
+.inspectionlist-holder .icon img {
+	width: 20px;
+}
+
+.inspectionlist-holder .property-details {
+	overflow: hidden;
+	float: right;
+	width: 90%;
+	padding-right: 25px;
+}
+
+.inspectionlist-holder .property-details h2 {
+	font-family: "Roboto", sans-serif;
+	font-size: 18px;
+	font-weight: 300;
+	color: #0c0c0c;
+	margin: 0 0 3px;
+	padding: 0;
+}
+
+.inspectionlist-holder .property-details p {
+	font-family: "Roboto", sans-serif;
+	font-size: 14px;
+	font-weight: 300;
+	color: #6d6d6d;
+	margin: 0 0 12px;
+	padding: 0;
+}
+
+.inspectionlist-holder .arrow-btn {
+	position: absolute;
+	right: 0;
+	top: 8px;
+	color: #45a200;
+	font-size: 25px !important;
+	border-radius: 50px;
+	width: 25px;
+	height: 25px !important;
+	border-radius: 50px;
+	margin: auto;
+	/*padding:1px 0 0 3px*/
+}
+
+.list-icon-col {
+	color: #a518e0;
+}
+
+.list-arrow-col {
+	color: #fff;
+	font-size: 22px !important;
+	border-radius: 50px;
+	background: #45a200;
+	width: 25px;
+	height: 25px !important;
+	border-radius: 50px;
+	top: 0;
+	bottom: 0;
+	margin: auto;
+}
+
+.listing-title {
+	width: 100%;
+	display: block;
+	font-family: "Roboto", sans-serif;
+	font-size: 18px;
+	font-weight: 300;
+	color: #0c0c0c;
+}
+
+.listing-address {
+	width: 100%;
+	display: block;
+	font-family: "Roboto", sans-serif;
+	font-size: 14px;
+	font-weight: 300;
+	color: #6d6d6d;
+}

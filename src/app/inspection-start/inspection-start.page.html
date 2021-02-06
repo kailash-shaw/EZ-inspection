@@ -1,0 +1,29 @@
+<ion-header >
+  <ion-toolbar class="cmn-header" mode="ios" >
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Inspection Start</ion-title>
+    <ion-buttons slot="end" appLogOut>
+       <div class="logout-icon"><img src="../assets/images/logout.png"></div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="map-box"  #map id="map"></div>
+  <ion-label color="primary" class="start-inspect-toast" *ngIf="address" >{{address}}</ion-label>
+<!--div class="start-inspect-toast" *ngIf="address">{{address}}</div-->
+
+    <div class="map-location-details" >
+     <ion-col size="12">
+<div class="start-ins-btn">
+  <ion-button   (click)="createInspection()"  size="large"  expand="block">
+    <ion-icon slot="start"  name="checkbox-outline"></ion-icon>
+    create project
+  </ion-button>
+</div>
+</ion-col>
+    </div>
+</ion-content>

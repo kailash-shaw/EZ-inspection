@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900');
+
+
+body {
+    background: #ececec
+}
+
+.login-hedaer {
+    background: #e46407;
+    height: 44px
+}
+
+.logo {
+    display: block;
+    width: 100%
+}
+
+.logo img {
+    max-width: 200px;
+    display: block;
+    margin: 0 auto 20px
+}
+
+.txtinput-holder {
+    width: 100%;
+    display: block;
+    margin-bottom: 8px
+}
+
+.txtinput-holder {
+    width: 100%;
+    position: relative;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    color: #454545;
+    padding: 0 0 0 28px;
+    background: #fff;
+    border: #b1b1b1 1px solid
+}
+
+.txtinput-holder ion-icon {
+    position: absolute;
+    left: 10px;
+    top: 11px;
+    font-size: 16px
+}
+
+.txtinput-holder {}
+
+.submit-btn {
+    background: #f9791b;
+    text-align: center;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 26px;
+    color: #fff;
+    text-transform: uppercase
+}
+
+.submit-btn ion-button {
+    background: transparent;
+    box-shadow: none !important
+}
+
+.submit-btn:hover {
+    background: #e86d12
+}
+
+.forgot-password {
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    color: #454545;
+    margin-bottom: 15px
+}
+
+.signin-chckbx {
+    display: block;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    color: #454545;
+    text-align: right
+}
+
+.signin-chckbx ion-checkbox {
+    display: inline-block;
+    vertical-align: middle;
+    width: 18px;
+    height: auto;
+    margin-right: 8px
+}
+
+.signin-chckbx ion-label {
+    display: inline-block;
+    vertical-align: middle
+}

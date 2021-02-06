@@ -1,0 +1,106 @@
+.list-icon-col {
+    color: #a518e0
+}
+
+.list-arrow-col {
+    color: #fff;
+    font-size: 22px !important;
+    border-radius: 50px;
+    background: #45a200;
+    width: 25px;
+    height: 25px !important;
+    border-radius: 50px;
+    top: 0;
+    bottom: 0;
+    margin: auto
+}
+
+.listing-title {
+    width: 100%;
+    display: block;
+    font-family: 'Roboto', sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: #0c0c0c
+}
+
+.listing-address {
+    width: 100%;
+    display: block;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: #6d6d6d
+}
+
+.photogal-wrapper {
+    width: 100%;
+    float: left;
+}
+
+.photogal-wrapper .photobox {
+    width: 100%;
+    height: 100px;
+    overflow: hidden;
+    object-fit: cover;
+    border: #ccc 1px solid;
+    padding: 1px;
+}
+
+.photogal-wrapper .photobox ion-img {
+    width: 100%
+}
+
+// .photogal-wrapper .list-md {
+//     padding-top: 0 !important;
+//     padding-bottom: 0 !important
+// }
+
+ion-thumbnail {
+    --size: 100% !important
+}
+
+.share-button {
+    width: 100%;
+    float: left;
+    margin: 0 0 15px
+}
+
+.share-button ion-button {
+    float: right !important;
+    color: #ff7200;
+    border: #ff7200 2px solid !important;
+    border-radius: 5px;
+    margin-right: 6px;
+    background: #fff !important;
+    --background: #fff !important;
+    box-shadow: none !important;
+    --box-shadow: none !important;
+}
+
+.project-desc {
+    width: 100%;
+}
+
+.project-desc .icon {
+    float: left;
+    width: 20px;
+    margin: 0 15px 0 0;
+}
+
+.project-desc .property-details {
+    float: left;
+}
+
+.project-desc .property-details h5 {
+    font-size: 18px;
+    line-height: normal;
+    margin-bottom: 6px
+}
+
+.project-desc .property-details p {
+    font-size: 15px;
+    line-height: 20px;
+    margin-block-start: 0 !important;
+
+}

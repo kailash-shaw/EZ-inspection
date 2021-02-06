@@ -1,0 +1,22 @@
+<ion-app>
+  <ion-split-pane>
+    <ion-menu max-edge-start="50" type="push">
+
+      <ion-content>
+        <div class="menu-bg"><img src="../assets/images/menu-bg.png"></div>
+        <ion-list>
+          <ion-menu-toggle auto-hide="true" *ngFor="let p of appPages">
+          <!--<ion-item [routerDirection]="'root'" [routerLink]="[p.url]">-->
+            <ion-item (click)="rootRedirection(p.url)">
+              <ion-icon slot="start" [name]="p.icon"></ion-icon>
+              <ion-label>
+                {{p.title}}
+              </ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        </ion-list>
+      </ion-content>
+    </ion-menu>
+    <ion-router-outlet main></ion-router-outlet>
+  </ion-split-pane>
+</ion-app>

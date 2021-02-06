@@ -1,0 +1,135 @@
+<ion-header >
+  <ion-toolbar class="cmn-header" mode="ios" >
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Quick Inspection</ion-title>
+    <ion-buttons slot="end" appLogOut>
+       <div class="logout-icon"><img src="../assets/images/logout.png"></div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content>
+
+<ion-grid>
+  <ion-row>
+    <div class="success-wrapper">
+      <div class="ion-text-end" >
+       <ion-label class="complete-txt"> <ion-icon name="checkmark"></ion-icon> Complete Inspection</ion-label>
+      </div>
+    </div>
+  </ion-row>
+
+  <ion-row>
+    <ion-col size="12" >
+    <div class="tab-holder">
+        <ion-card class="tab-content" *ngFor="let item of items">
+          <ion-card-header [ngStyle]="{'background-color': item.expanded==true ? '#ff7200' : '#525252'}">
+          
+            <ion-card-title (click)="expandItem(item)">Upload Image
+            <div class="action-icon-holder">
+              <ion-icon  name="arrow-dropdown" *ngIf="!item.expanded"></ion-icon>  
+              <ion-icon  name="arrow-dropup" *ngIf="item.expanded"></ion-icon>
+            </div>
+            </ion-card-title>
+          </ion-card-header>
+      
+          <ion-card-content>
+            <app-accordian expandHeight="auto" [expanded]="item.expanded">
+
+             <div class="content">
+               <div class="name-label">
+                 <span>Please upload images</span>
+                <div class="icon-holder">
+                  <div class="icon" (click)="selectImage()"><img src="../../assets/images/add-photo-icon.png"></div>
+                  <div class="icon" (click)="addComment()"><img src="../../assets/images/add-doc.png"></div>
+               </div>
+              </div>
+
+              <div class="photo-container" *ngIf="images.length !== 0">
+
+                 <div class="photobox" *ngFor="let img of images; index as pos">
+                   <div class="photo">
+                   <ion-img [src]="img.image_path" (click)="picZoom(img.image_path,img.note)"></ion-img>
+                   <!--img src="{{pic.url}}" (click)="picZoom(pic.url,pic.note)" -->
+                   </div>
+                   <div class="actiobbox">
+                      <div class="icon-comment" (click)="addPicNote(img,pos)">
+                        <img src="../../assets/images/comment-icon.png">
+                      </div>
+                      <div class="icon-delete" (click)="deleteImage(img, pos)">
+                        <img src="../../assets/images/delete-icon.png">
+                      </div>
+                   </div>
+                 </div>
+              </div>
+
+
+
+               <ion-button class="save-btn" color="a7a7a7" (click)="startUpload()">Save</ion-button>
+
+             </div>
+
+
+              <ion-list>
+       
+        
+      </ion-list>
+            </app-accordian>
+          </ion-card-content>
+        </ion-card>
+      </div>
+
+
+<!--comment -->
+<div #myModal id="myModal" class="modal">
+
+  <!-- Modal content -->
+  <div class="modal-content comment">
+    <!--<span class="close" (click)="closeModel()">&times;</span>-->
+    <h4>Comment</h4>
+   
+    <ion-textarea rows="7" cols="20" placeholder="building address..." [(ngModel)]='comments'  ></ion-textarea>
+  <div class="action-btn">
+  <ion-icon name="close-circle-outline" (click)="closeModel()"></ion-icon>
+  <ion-icon name="checkmark-circle-outline" class="ion-float-right" (click)="commentAdded(comments)"></ion-icon></div>
+  </div>
+</div>
+<!-- end comment -->
+
+
+<!--:- pic notes -:-->
+<div #picNotes id="myModal" class="modal modal-addComment">
+  <div class="modal-content">
+
+      <img [src]="picSrc" (click)="picZoom(picSrc,picNote)" >
+      <div class="top-actionicon-holder">
+        <ion-icon name="arrow-back"  (click)="closePicNote()"></ion-icon>
+        <ion-icon name="checkmark" class="ion-float-right" (click)="updatePicNote(picNote,currentIndex)"></ion-icon>
+      </div>
+    <h4>notes</h4>
+   
+    
+  <div class="action-btn">
+   <ion-textarea rows="6" cols="10" placeholder="building address..." [(ngModel)]='picNote'  ></ion-textarea>
+  </div>
+  </div>
+</div>
+<!-- end comment -->
+
+
+
+
+    </ion-col>
+  </ion-row>
+
+</ion-grid>
+
+
+</ion-content>
+
+
+
+

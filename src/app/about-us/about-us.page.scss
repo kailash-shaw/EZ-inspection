@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900');
+
+.cmn-header {
+    --background: #525252;
+    height: 44px
+}
+
+.cmn-header ion-title {
+    color: #ebebeb;
+}
+
+ion-menu-button {
+    color: #fff
+}
+
+.logout-icon {
+    width: 18px;
+    margin: 0 7px;
+    padding-top: 3px
+}
+
+.cms-txtcontent{
+	font-family: 'Roboto', sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: #0c0c0c;
+    padding:10px
+}
+
+.cms-txtcontent p{margin:0 0 10px}

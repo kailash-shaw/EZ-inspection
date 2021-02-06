@@ -1,0 +1,7 @@
+{
+  "name": "EZ-Inspect",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "angular"
+}

@@ -1,0 +1,259 @@
+<ion-header>
+  <ion-toolbar class="cmn-header" mode="ios">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>{{pageTitle}}</ion-title>
+    <ion-buttons slot="end" appLogOut>
+      <div class="logout-icon"><img src="../assets/images/logout.png" /></div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row>
+      <div class="success-wrapper">
+        <div class="ion-text-end">
+          <ion-label class="complete-txt" (click)="compltIns(compltStatus)">
+            <ion-icon name='checkmark' [ngStyle]="{ opacity: compltStatus== '0' ? '1' : '0.4' }"></ion-icon> Complete Inspection
+          </ion-label>
+        </div>
+      </div>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="12">
+        <div class="tab-holder">
+          <div *ngFor="let list of fullData">
+            <div></div>
+            <ion-list [ngStyle]="{
+                display:
+                  typeId ==='3' || typeId ==='4' ? 'block' : 'none'
+              }" (click)="setAccordianCategoryTab(list.category)" no-padding
+              class="{{ list.category | lowercase }} ins-btn" [ngClass]="
+                list.category === accordianCategoryTab ? 'tab-btn-bg-color' : ''
+              ">
+              <ion-button no-padding color="white">
+                {{ list.category }}
+              </ion-button>
+            </ion-list>
+
+            <!--:- Accordian -:-->
+            <div [ngStyle]="{
+                display:
+                  list.category === accordianCategoryTab ? 'block' : 'none'
+              }">
+              <ion-card class="tab-content" *ngFor="let item of list.sub_cat; index as catIndex">
+                <ion-card-header (click)="expandItem(catIndex, item)" [ngStyle]="{
+                    'background-color':
+                      item.expanded == true ? '#ff7200' : '#525252'
+                  }">
+                  <ion-card-title>{{ item.name }}
+                    <div class="action-icon-holder">
+                      <ion-icon name="arrow-dropdown" *ngIf="!item.expanded"></ion-icon>
+                      <ion-icon name="arrow-dropup" *ngIf="item.expanded"></ion-icon>
+                    </div>
+                  </ion-card-title>
+                </ion-card-header>
+
+                <ion-card-content>
+                  <app-accordian expandHeight="auto" [expanded]="item.expanded">
+                    <div class="content" *ngFor="let quest of item.question; index as questIndex">
+                      <div class="name-label">
+                        <span>{{ quest.qtn }}</span>
+                        <div class="icon-holder">
+                          <div class="icon" (click)="selectImage(catIndex,quest)">
+                            <img src="../../assets/images/add-photo-icon.png" />
+                          </div>
+
+                          <div class="icon" (click)="addComment(catIndex,quest)">
+                            <img src="../../assets/images/add-doc.png" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="input-section">
+                        <!--: select option :-->
+                        <div *ngIf="quest.type == 'select'" class="selectbox-holder">
+                          <ion-row>
+                            <ion-col size="12">
+                              <ion-label>select from list</ion-label>
+                            </ion-col>
+                            <ion-col size="12">
+                              <ion-select (ionChange)="
+                                    updateOpt(
+                                      catIndex,
+                                      quest.type,
+                                      quest.questions_id,
+                                      $event
+                                    )
+                                  " interface="popover" placeholder="select">
+                                <ion-select-option *ngFor="let option of quest.options" [value]="option.options_id"
+                                  [selected]="option.options_id === option.ans?true:false">
+                                  {{ option.value }}
+                                </ion-select-option>
+                              </ion-select>
+                            </ion-col>
+
+                          </ion-row>
+                        </div>
+                        <!--: end select option :-->
+
+                        <!--: radio button :-->
+                        <div *ngIf="quest.type === 'radio'" class="radiobtn-holder">
+
+                          <ion-radio-group (ionSelect)="updateOpt(catIndex,quest.type, quest.questions_id, $event)">
+                            <ion-row>
+                              <ion-col size="12" *ngFor="let option of quest.options">
+                                <ion-item no-padding>
+                                  <ion-label>{{ option.value }}</ion-label>
+                                  <ion-radio mode="ios" [value]="option.options_id" checked="{{
+                                          option.options_id === option.ans
+                                        }}">
+                                  </ion-radio>
+                                </ion-item>
+                              </ion-col>
+                            </ion-row>
+                          </ion-radio-group>
+                        </div>
+                        <!--: End radio button :-->
+
+                        <!--: textarea :-->
+                        <div *ngIf="quest.type === 'text'">
+                          <ion-textarea class="txtar" rows="5" placeholder="Add your Comments here"
+                            name="{{ quest.questions_id }}" value="{{ quest.ans }}"
+                            (ionChange)="updateOpt(catIndex,quest.type, quest.questions_id, $event)">
+                          </ion-textarea>
+                        </div>
+                        <!--: end input text :-->
+
+                        <!--: input number :-->
+                        <div *ngIf="quest.type === 'number'" class="number-input-holder">
+
+                          <ion-list>
+                            <ion-item no-padding *ngFor="let option of quest.options">
+                              <ion-row>
+                                <ion-col size="7">
+                                  <ion-label style="white-space:normal">{{option.value}}</ion-label>
+                                </ion-col>
+                                <ion-col size="5">
+                                  <div class="numberinputbox">
+                                    <div class="icon-btn">
+                                      <ion-icon (click)="incNum(quest.questions_id,option.options_id, false)"
+                                        name="remove-circle-outline"></ion-icon>
+                                    </div>
+                                    <div class="inputbox">
+                                      <ion-input (ionChange)="updateOpt(catIndex,quest.type, quest.questions_id,
+                                                    $event, option.options_id)" type="number" [value]="option.ans"
+                                        min="1" pattern="[1-9]*" placeholder="values" name="{{ quest.questions_id }}">
+                                      </ion-input>
+                                    </div>
+                                    <div class="icon-btn">
+                                      <ion-icon (click)="incNum( quest.questions_id,option.options_id, true)"
+                                        name="add-circle-outline"></ion-icon>
+                                    </div>
+
+                                  </div>
+
+                                </ion-col>
+                              </ion-row>
+                            </ion-item>
+                          </ion-list>
+
+                        </div>
+                        <!--: end input number :-->
+
+                        <!--: check-box :-->
+                        <div *ngIf="quest.type === 'checkbox'" class="checkbox-holder">
+                          <ion-list lines="none">
+                            <ion-item *ngFor="let option of quest.options">
+                              <ion-label>{{ option.value }}</ion-label>
+                              <ion-checkbox slot="start" color="tertiary" value="{{ option.options_id }}"
+                                name="{{ option.value }}" checked="{{ option.ans == 1 }}"
+                                (ionChange)="updateOpt(catIndex,quest.type,quest.questions_id,$event,option.options_id)">
+                              </ion-checkbox>
+                            </ion-item>
+                          </ion-list>
+                        </div>
+                        <!--: end check-box:-->
+                      </div>
+
+                      <div class="photo-container" *ngIf="quest.img !== 0">
+                        <div class="photobox" *ngFor="let img of quest.img; index as pos">
+                          <div class="photo">
+                            <ion-img [src]="img.image_path" (click)="picZoom(img.image_path, img.comments)"></ion-img>
+                            <!--img src="{{pic.url}}" (click)="picZoom(pic.url,pic.note)" -->
+                          </div>
+                          <div class="actiobbox">
+                            <div class="icon-comment" (click)="addPicNote(catIndex,quest, img, pos)">
+                              <img src="../../assets/images/comment-icon.png" />
+                            </div>
+                            <div class="icon-delete" (click)="deleteImage(quest.questions_id, img, pos,catIndex,item)">
+                              <img src="../../assets/images/delete-icon.png" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <ion-button [ngStyle]="{ 'background-color':  item.btn ? '#a7a7a7' : '#201d1a' }"
+                      [disabled]='item.btn' class="save-btn" color="a7a7a7" (click)="proceedNext(catIndex,item)">
+                      {{typeId ==='3' || typeId ==='4' ? 'Proceed Next' : 'Save'}}
+                    </ion-button>
+                  </app-accordian>
+                </ion-card-content>
+              </ion-card>
+            </div>
+            <!--:- end Accordian -:-->
+          </div>
+        </div>
+
+        <!--comment -->
+        <div #myModal id="myModal" class="modal">
+          <!-- Modal content -->
+          <div class="modal-content comment">
+            <!--<span class="close" (click)="closeModel()">&times;</span>-->
+            <h4>Comment</h4>
+
+            <ion-textarea rows="7" cols="20" placeholder="Add your comment here" [(ngModel)]="comments"></ion-textarea>
+            <div class="action-btn">
+              <ion-icon name="close-circle-outline" (click)="closeModel()"></ion-icon>
+              <ion-icon name="checkmark-circle-outline" class="ion-float-right" (click)="commentAdded(comments)">
+              </ion-icon>
+            </div>
+          </div>
+        </div>
+        <!-- end comment -->
+
+        <!--:- pic notes -:-->
+        <div #picNotes id="myModal" class="modal modal-addComment">
+          <div class="modal-content">
+            <img [src]="picSrc" (click)="picZoom(picSrc, picNote)" />
+            <div class="top-actionicon-holder">
+              <ion-icon name="arrow-back" (click)="closePicNote()"></ion-icon>
+              <ion-icon name="checkmark" class="ion-float-right" (click)="updatePicNote(picNote, currentIndex)">
+              </ion-icon>
+            </div>
+            <h4>notes</h4>
+
+            <div class="action-btn">
+              <ion-textarea rows="6" cols="10" placeholder="Add your comment here" [(ngModel)]="picNote"></ion-textarea>
+            </div>
+          </div>
+        </div>
+        <!-- end comment -->
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+
+<ion-footer (click)="syncData()" [ngStyle]="{ display: sync > '0' ? 'block' : 'none' }">
+  <ion-toolbar text-center>
+    <div class="sync-button">
+      <ion-button expand="block">
+        <ion-icon slot="start" name="sync"></ion-icon>
+        Sync Data
+      </ion-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>

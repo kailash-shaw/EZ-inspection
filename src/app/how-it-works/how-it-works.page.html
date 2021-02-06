@@ -1,0 +1,23 @@
+<ion-header >
+  <ion-toolbar class="cmn-header" mode="ios" >
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>How it Works</ion-title>
+    <ion-buttons slot="end" appLogOut>
+       <div class="logout-icon"><img src="../assets/images/logout.png"></div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="inspectionlist-holder">
+    
+           <div class="cms-txtcontent">
+             <div [innerHTML]="cmsData | safeHTML:'html'"></div>
+            
+           </div>
+
+    </div>
+</ion-content>

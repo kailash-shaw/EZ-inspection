@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-button (click)="closeModal()"> <ion-icon slot="icon-only" name="close"></ion-icon> </ion-button>
+    </ion-buttons>
+    <ion-title text-center style="margin-left: -39px;">Gallery</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+
+
+
+<div class="project-desc">
+ <ion-list >
+        <ion-item>
+           <div class="icon"><img src="../assets/images/location-pin.png"></div>
+           <div class="property-details">
+             <h5>{{caseData.name}}</h5>
+             <p>{{caseData.address}}</p>
+           </div>
+         
+        </ion-item>
+      </ion-list>
+
+<div class="share-button">
+ <ion-button color="white"  slot="end" >
+    <ion-icon slot="start"  name="share-alt"></ion-icon>
+    Share Photos
+  </ion-button>
+</div>
+
+</div>
+<div class="photogal-wrapper">
+<ion-row>
+  <ion-col size="3" *ngFor="let item of images; index as imgIndx">
+<ion-list class="photobox">
+    <ion-thumbnail slot="start">
+      <ion-img [src]="item.image_path" (click)="openSlides(imgIndx)"></ion-img>
+    </ion-thumbnail>
+</ion-list>
+  </ion-col>
+</ion-row>
+</div>
+
+</ion-content>

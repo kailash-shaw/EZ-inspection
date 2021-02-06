@@ -1,0 +1,90 @@
+<ion-header >
+  <ion-toolbar class="cmn-header" mode="ios" >
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      Dashboard
+    </ion-title>
+
+    <ion-buttons slot="end" appLogOut>
+       <div class="logout-icon" ><img src="../assets/images/logout.png"></div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="logo"><img src="../assets/images/login-logo.png"></div>
+
+   <div class="dashboard-item-holder">
+     <ion-row>
+
+       <ion-col size="6" *ngFor='let dash of dashboard'>
+         <div class="dashboard-item {{dash.class}}">
+           <ion-row justify-content-center align-items-center style="height:100%">
+           <div class="icon" (click)="dashboradRedirection(dash.redirect_url)"><img [src]="dash.img_src"></div>
+           <div class="title">{{dash.title}}</div>
+           </ion-row>
+         </div>
+       </ion-col>
+<!--
+        <ion-col size="6">
+         <div class="dashboard-item schedule">
+           <ion-row justify-content-center align-items-center style="height:100%">
+           <div class="icon" (click)=mySchedule(true)><img src="../assets/images/icon-schedule.png"></div>
+           <div class="title">My Schedule</div>
+           </ion-row>
+         </div>
+      </ion-col>
+
+       <ion-col size="6">
+         <div class="dashboard-item inspection">
+          <ion-row justify-content-center align-items-center style="height:100%">
+           <div class="icon" (click)="inspectionStart(true)"><img src="../assets/images/icon-start-inspection.png"></div>
+           <div class="title">Start Inspection</div>
+          </ion-row>
+         </div>
+       </ion-col>
+
+       <ion-col size="6">
+         <div class="dashboard-item sync-info">
+           <div class="icon" (click)="addInspection(true)"><img src="../assets/images/icon-add-inspection.png"></div>
+           <div class="title">Add Inspection</div>
+         </div>
+       </ion-col>
+
+       <ion-col size="6">
+         <div class="dashboard-item how-it-work">
+           <div class="icon" (click)="howItsWork(true)"><img src="../assets/images/icon-how-it-works.png"></div>
+           <div class="title">How it Works</div>
+         </div>
+       </ion-col>
+
+        <ion-col size="6">
+            <div class="dashboard-item settings">
+              <div class="icon"><img src="../assets/images/icon-settings.png"></div>
+              <div class="title">Settings</div>
+            </div>
+        </ion-col>
+-->
+     </ion-row>
+   </div>
+
+
+
+
+
+
+ <!-- Custom Refresher Content -->
+  <ion-refresher slot="fixed"
+  (ionRefresh)="ionRefresh($event)">
+    <ion-refresher-content
+      pullingIcon="arrow-dropdown"
+      pullingText="Pull to refresh"
+      refreshingSpinner="circles"
+      refreshingText="Refreshing...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+</ion-content>
